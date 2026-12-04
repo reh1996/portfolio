@@ -33,7 +33,7 @@ export function DynamicBackground() {
 
     // Theme colors, re-read when the html class changes (theme toggle).
     let dotRGB = "222, 222, 222";
-    let accentRGB = "0, 240, 80";
+    let accentRGB = "244, 67, 54";
     let baseAlpha = 0.16;
 
     const hexToRGB = (hex: string) => {

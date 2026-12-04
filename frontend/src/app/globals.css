@@ -9,9 +9,9 @@
   --line: #d9d9d6;
   --ink: #212121;
   --muted: #5c5c5c;
-  --accent: #00a838;
-  --accent-fill: #00d447;
-  --error: #d93025;
+  --accent: #d32f2f;
+  --accent-fill: #f44336;
+  --error: #b45309;
 }
 
 .dark {
@@ -20,9 +20,9 @@
   --line: #374151;
   --ink: #dedede;
   --muted: #b3b3b3;
-  --accent: #00f050;
-  --accent-fill: #00f050;
-  --error: #ff5a5f;
+  --accent: #f44336;
+  --accent-fill: #f44336;
+  --error: #ffb020;
 }
 
 @theme inline {

@@ -1,6 +1,6 @@
 # Portfolio — Rehan Ali Syed
 
-Personal portfolio for a Full Stack Software Engineer. A premium, minimalist, bilingual (EN/DE) site in a Linear/Vercel-inspired **Midnight Violet** design — built as a real full-stack application: a **Next.js + TypeScript** frontend talking to a **Go** REST API.
+Personal portfolio for a Full Stack Software Engineer. A premium, minimalist, bilingual (EN/DE) site in a bold editorial **Crimson Terminal** design (graphite + signal red) — built as a real full-stack application: a **Next.js + TypeScript** frontend talking to a **Go** REST API.
 
 **Stack highlights**
 
@@ -39,9 +39,9 @@ portfolio/
 
 ### Design system
 
-- **Palette (dark)**: background `#09090B`, surface `#111116`, border `#27272A`, accent `#8B5CF6`, secondary `#22D3EE`, text `#F4F4F5` / `#A1A1AA`
-- **Typography**: Space Grotesk (headings), Inter (body), JetBrains Mono (labels) — self-hosted via `next/font`
-- **Motion**: spotlight hero, staggered entrances, scroll reveals, glow-border cards, animated timeline — all respecting `prefers-reduced-motion`
+- **Palette (dark)**: background `#1B1B1B`, surface `#212121`, border `#374151`, accent `#F44336`, text `#DEDEDE` / `#B3B3B3`
+- **Typography**: Anton (condensed display headings), Roboto Flex (body), JetBrains Mono (labels) — self-hosted via `next/font`
+- **Motion**: interactive dot-field background, masked text reveals, count-up stats, scroll-linked timeline, cursor-following pill, magnetic buttons and 3D tilt cards — all respecting `prefers-reduced-motion`
 
 ### API
 

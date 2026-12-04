@@ -15,8 +15,8 @@ export default function OpenGraphImage() {
           flexDirection: "column",
           justifyContent: "center",
           padding: "80px",
-          background: "#09090b",
-          color: "#f4f4f5",
+          background: "#1b1b1b",
+          color: "#dedede",
           fontFamily: "sans-serif",
           position: "relative",
         }}
@@ -29,7 +29,7 @@ export default function OpenGraphImage() {
             width: "600px",
             height: "600px",
             borderRadius: "50%",
-            background: "radial-gradient(circle, rgba(139,92,246,0.35), transparent 70%)",
+            background: "radial-gradient(circle, rgba(244,67,54,0.30), transparent 70%)",
           }}
         />
         <div
@@ -42,11 +42,11 @@ export default function OpenGraphImage() {
             marginBottom: "28px",
           }}
         >
-          <div style={{ width: "12px", height: "12px", borderRadius: "50%", background: "#8b5cf6" }} />
+          <div style={{ width: "12px", height: "12px", borderRadius: "50%", background: "#f44336" }} />
           Full Stack Software Engineer · Koblenz, Germany
         </div>
         <div style={{ fontSize: "76px", fontWeight: 700, letterSpacing: "-2px" }}>Rehan Ali Syed</div>
-        <div style={{ fontSize: "34px", color: "#8b5cf6", marginTop: "18px" }}>
+        <div style={{ fontSize: "34px", color: "#f44336", marginTop: "18px" }}>
           Go · React · TypeScript · Kubernetes
         </div>
         <div style={{ fontSize: "24px", color: "#a1a1aa", marginTop: "40px" }}>

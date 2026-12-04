@@ -8,8 +8,8 @@ var profile = Profile{
 		DE: "Skalierbare Systeme mit Go, React & TypeScript.",
 	},
 	Summary: L{
-		EN: "Full Stack Software Engineer with over four years of professional experience developing scalable enterprise applications for Mercedes-Benz and Deutsche Post. Specialised in React, TypeScript, Golang, PostgreSQL and microservices architecture. Experienced in high-performance REST APIs, event-driven systems, complex data-driven interfaces and cloud-native deployments using Docker and Kubernetes.",
-		DE: "Full-Stack-Softwareentwickler mit über vier Jahren Berufserfahrung in der Entwicklung skalierbarer Enterprise-Anwendungen für Mercedes-Benz und Deutsche Post. Spezialisiert auf React, TypeScript, Golang, PostgreSQL und Microservices-Architektur. Erfahren in hochperformanten REST-APIs, ereignisgesteuerten Systemen, komplexen datengetriebenen Oberflächen und Cloud-nativen Deployments mit Docker und Kubernetes.",
+		EN: "Full Stack Software Engineer with five years of professional experience developing scalable enterprise applications for Mercedes-Benz and Deutsche Post. Specialised in React, TypeScript, Golang, PostgreSQL and microservices architecture. Experienced in high-performance REST APIs, event-driven systems, complex data-driven interfaces and cloud-native deployments using Docker and Kubernetes.",
+		DE: "Full-Stack-Softwareentwickler mit fünf Jahren Berufserfahrung in der Entwicklung skalierbarer Enterprise-Anwendungen für Mercedes-Benz und Deutsche Post. Spezialisiert auf React, TypeScript, Golang, PostgreSQL und Microservices-Architektur. Erfahren in hochperformanten REST-APIs, ereignisgesteuerten Systemen, komplexen datengetriebenen Oberflächen und Cloud-nativen Deployments mit Docker und Kubernetes.",
 	},
 	Location: "Koblenz, Germany",
 	Email:    "s.rehanali96@gmail.com",

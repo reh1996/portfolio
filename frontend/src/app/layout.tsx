@@ -23,7 +23,7 @@ export const metadata: Metadata = {
   metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL ?? "http://localhost:3000"),
   title: "Rehan Ali Syed — Full Stack Software Engineer",
   description:
-    "Full Stack Software Engineer in Germany. Go, React, TypeScript, PostgreSQL and Kubernetes. 4+ years building enterprise software for Mercedes-Benz and Deutsche Post.",
+    "Full Stack Software Engineer in Germany. Go, React, TypeScript, PostgreSQL and Kubernetes. 5 years building enterprise software for Mercedes-Benz and Deutsche Post.",
   keywords: [
     "Full Stack Developer",
     "Software Engineer",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Rehan Ali Syed — Full Stack Software Engineer",
     description:
-      "Go · React · TypeScript · Kubernetes. 4+ years building enterprise software in Germany.",
+      "Go · React · TypeScript · Kubernetes. 5 years building enterprise software in Germany.",
     type: "website",
     locale: "en_US",
     alternateLocale: "de_DE",

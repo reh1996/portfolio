@@ -50,7 +50,7 @@ export default function OpenGraphImage() {
           Go · React · TypeScript · Kubernetes
         </div>
         <div style={{ fontSize: "24px", color: "#a1a1aa", marginTop: "40px" }}>
-          4+ years building enterprise software for Mercedes-Benz and Deutsche Post
+          5 years building enterprise software for Mercedes-Benz and Deutsche Post
         </div>
       </div>
     ),

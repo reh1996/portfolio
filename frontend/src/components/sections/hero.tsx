@@ -19,7 +19,7 @@ export function Hero() {
   const fade = useTransform(scrollYProgress, [0, 0.9], [1, 0]);
 
   const stats = [
-    { value: "4+", label: t("hero.statsYears") },
+    { value: "5", label: t("hero.statsYears") },
     { value: "2", label: t("hero.statsClients") },
     { value: "500K", label: t("hero.statsRequests") },
   ];

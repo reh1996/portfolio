@@ -1,5 +1,6 @@
-// Package contact handles contact-form submissions. Messages are logged
-// and optionally forwarded to a configured webhook (Slack/Discord-style).
+// Package contact handles contact-form submissions. Messages are logged,
+// emailed via Resend when configured, and optionally forwarded to a
+// Slack/Discord-style webhook.
 package contact
 
 import (
@@ -13,8 +14,16 @@ import (
 	"time"
 )
 
+// EmailConfig enables email delivery of contact messages via Resend.
+type EmailConfig struct {
+	ResendAPIKey string // https://resend.com API key; email disabled when empty
+	To           string // recipient inbox
+	SiteURL      string // shown in the email footer
+}
+
 type Handler struct {
 	webhookURL string
+	email      EmailConfig
 	http       *http.Client
 }
 
@@ -25,9 +34,10 @@ type Message struct {
 	Body    string `json:"message"`
 }
 
-func NewHandler(webhookURL string) *Handler {
+func NewHandler(webhookURL string, email EmailConfig) *Handler {
 	return &Handler{
 		webhookURL: webhookURL,
+		email:      email,
 		http:       &http.Client{Timeout: 10 * time.Second},
 	}
 }
@@ -47,6 +57,13 @@ func (h *Handler) Submit(w http.ResponseWriter, r *http.Request) {
 
 	slog.Info("contact message received",
 		"name", msg.Name, "email", msg.Email, "subject", msg.Subject)
+
+	if h.email.ResendAPIKey != "" {
+		if err := h.sendEmail(msg); err != nil {
+			slog.Error("contact email delivery failed", "error", err)
+			// Fall through: webhook/logs still carry the message.
+		}
+	}
 
 	if h.webhookURL != "" {
 		if err := h.forward(msg); err != nil {
@@ -73,6 +90,41 @@ func validate(m Message) map[string]string {
 		errs["message"] = "message must be under 5000 characters"
 	}
 	return errs
+}
+
+// sendEmail delivers the message to the configured inbox via Resend,
+// with Reply-To set to the visitor so replies go straight back to them.
+func (h *Handler) sendEmail(m Message) error {
+	subject := strings.TrimSpace(m.Subject)
+	if subject == "" {
+		subject = "Portfolio contact"
+	}
+	payload, _ := json.Marshal(map[string]any{
+		"from":     "Portfolio <onboarding@resend.dev>",
+		"to":       []string{h.email.To},
+		"reply_to": m.Email,
+		"subject":  fmt.Sprintf("✉️ %s — %s", m.Name, subject),
+		"html":     emailHTML(m, h.email.SiteURL),
+	})
+
+	req, err := http.NewRequest(http.MethodPost, "https://api.resend.com/emails", bytes.NewReader(payload))
+	if err != nil {
+		return err
+	}
+	req.Header.Set("Authorization", "Bearer "+h.email.ResendAPIKey)
+	req.Header.Set("Content-Type", "application/json")
+
+	resp, err := h.http.Do(req)
+	if err != nil {
+		return err
+	}
+	defer resp.Body.Close()
+	if resp.StatusCode >= 300 {
+		var body bytes.Buffer
+		_, _ = body.ReadFrom(resp.Body)
+		return fmt.Errorf("resend returned %d: %s", resp.StatusCode, strings.TrimSpace(body.String()))
+	}
+	return nil
 }
 
 func (h *Handler) forward(m Message) error {

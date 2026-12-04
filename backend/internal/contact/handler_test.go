@@ -1,6 +1,9 @@
 package contact
 
-import "testing"
+import (
+	"strings"
+	"testing"
+)
 
 func TestValidate(t *testing.T) {
 	tests := []struct {
@@ -41,5 +44,23 @@ func TestValidate(t *testing.T) {
 				}
 			}
 		})
+	}
+}
+
+func TestEmailHTMLEscapesUserInput(t *testing.T) {
+	m := Message{
+		Name:    `<script>alert("x")</script>`,
+		Email:   "a@b.com",
+		Subject: "<b>bold</b>",
+		Body:    "line1\nline2 & <img>",
+	}
+	html := emailHTML(m, "https://example.com")
+	for _, forbidden := range []string{"<script>", "<b>bold</b>", "<img>"} {
+		if strings.Contains(html, forbidden) {
+			t.Errorf("unescaped user input %q leaked into email HTML", forbidden)
+		}
+	}
+	if !strings.Contains(html, "line1<br>line2") {
+		t.Error("newlines should become <br>")
 	}
 }

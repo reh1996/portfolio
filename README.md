@@ -98,6 +98,9 @@ docker compose up
 | `GITHUB_USERNAME` | `reh1996` | GitHub profile to proxy |
 | `GITHUB_TOKEN` | — | Optional; raises GitHub API rate limits |
 | `CONTACT_WEBHOOK_URL` | — | Optional; forwards contact messages (Discord/Slack-style webhook) |
+| `RESEND_API_KEY` | — | Optional; emails contact messages via [Resend](https://resend.com) |
+| `CONTACT_EMAIL` | `s.rehanali96@gmail.com` | Recipient for contact emails |
+| `SITE_URL` | Vercel URL | Shown in notification email footer |
 | `ADMIN_TOKEN` | — | Optional; enables the `/admin` content editor |
 | `CONTENT_FILE` | `content.json` | Where admin edits are persisted |
 

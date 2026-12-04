@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import dynamic from "next/dynamic";
 import { api, fallback } from "@/lib/api";
 import { Nav } from "./nav";
 import { Footer } from "./footer";
@@ -11,6 +12,12 @@ import { Experience } from "./sections/experience";
 import { Projects } from "./sections/projects";
 import { Education } from "./sections/education";
 import { Contact } from "./sections/contact";
+
+// Heavy visual effect: load client-side only, after hydration.
+const DynamicBackground = dynamic(
+  () => import("./ui/dynamic-background").then((m) => m.DynamicBackground),
+  { ssr: false },
+);
 
 export function Portfolio() {
   // Render the bundled snapshot immediately (also what SSR emits for SEO),
@@ -31,6 +38,7 @@ export function Portfolio() {
 
   return (
     <>
+      <DynamicBackground />
       <Nav email={content.profile.email} />
       <main>
         <Hero />

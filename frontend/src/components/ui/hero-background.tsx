@@ -12,16 +12,6 @@ export function HeroBackground() {
 
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-      {/* dot matrix, masked toward the top-left where the headline sits */}
-      <div
-        className="absolute inset-0 opacity-50 dark:opacity-35"
-        style={{
-          backgroundImage: "radial-gradient(var(--line) 1px, transparent 1px)",
-          backgroundSize: "28px 28px",
-          maskImage: "radial-gradient(ellipse 75% 65% at 30% 25%, black 25%, transparent 75%)",
-        }}
-      />
-
       {/* drifting neon glow */}
       <motion.div
         className="absolute -top-32 left-[45%] h-[30rem] w-[30rem] rounded-full will-change-transform"

@@ -21,3 +21,4 @@ coverage/
 # Runtime content (edited via /admin)
 backend/content.json
 backend/.admin-token.local
+backend/.fly-deploy-token.local

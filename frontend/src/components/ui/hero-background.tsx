@@ -3,30 +3,14 @@
 import { motion, useReducedMotion } from "motion/react";
 
 /**
- * Ambient hero background: faint dot matrix with a slowly drifting
- * neon glow and sparse cross marks. Decoration only — transform/opacity
- * animations, hidden from assistive tech, static under reduced motion.
+ * Ambient hero decoration: sparse pulsing cross marks. Decoration only —
+ * hidden from assistive tech, static under reduced motion.
  */
 export function HeroBackground() {
   const reduced = useReducedMotion();
 
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden>
-      {/* drifting neon glow */}
-      <motion.div
-        className="absolute -top-32 left-[45%] h-[30rem] w-[30rem] rounded-full will-change-transform"
-        style={{
-          background:
-            "radial-gradient(closest-side, color-mix(in oklab, var(--accent) 9%, transparent), transparent 70%)",
-        }}
-        animate={
-          reduced
-            ? undefined
-            : { x: ["0%", "14%", "-8%", "0%"], y: ["0%", "10%", "4%", "0%"] }
-        }
-        transition={{ duration: 22, repeat: Infinity, ease: "easeInOut" }}
-      />
-
       {/* sparse cross marks */}
       {[
         { top: "18%", left: "68%" },

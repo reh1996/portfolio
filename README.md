@@ -133,6 +133,22 @@ cd frontend && npm run lint && npm run build
 
 CI (GitHub Actions) runs lint, build and tests for both apps plus a Docker image build on every push and PR.
 
+## Branching & release workflow
+
+| Branch | Purpose | What happens on push |
+| --- | --- | --- |
+| `develop` | Integration / testing | CI + Vercel **preview** deployment |
+| `main` | Production | CI + Vercel **production** deploy + Fly.io backend deploy |
+
+Day-to-day flow:
+
+1. Branch off `develop` (`feat/...`), open a PR into `develop` — CI + a Vercel preview run on the PR.
+2. Merge to `develop` and verify on its preview URL.
+3. Open a PR `develop → main`. CI must pass; merging ships to production automatically.
+
+Protect `main` (GitHub → Settings → Branches): require the `Frontend`, `Backend` and
+`Backend Docker image` checks and require PRs before merging.
+
 ## Roadmap
 
 - [ ] Blog

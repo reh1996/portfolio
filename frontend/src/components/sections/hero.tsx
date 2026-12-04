@@ -39,7 +39,7 @@ export function Hero() {
           style={reduced ? undefined : { y: titleY, opacity: fade }}
           className="flex max-w-3xl flex-col items-start gap-7 will-change-transform"
         >
-          <h1 className="display text-[clamp(3.4rem,11vw,8.5rem)] text-ink">
+          <h1 className="display text-[clamp(2.75rem,7.5vw,5.5rem)] text-ink">
             <SplitText text={t("hero.titleA")} className="block" delay={0.1} />
             <SplitText text={t("hero.titleB")} className="block" delay={0.28} />
           </h1>

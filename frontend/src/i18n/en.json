@@ -1,61 +1,64 @@
 {
   "nav": {
     "about": "About",
+    "stack": "Stack",
     "experience": "Experience",
     "projects": "Projects",
-    "skills": "Skills",
-    "contact": "Contact",
-    "blog": "Blog"
+    "education": "Education",
+    "contact": "Contact"
   },
   "hero": {
-    "available": "Open to opportunities",
-    "role": "Full Stack Software Engineer",
-    "viewWork": "View work",
-    "downloadResume": "Download résumé",
-    "scroll": "Scroll"
+    "badge": "Open to opportunities · Koblenz, Germany",
+    "titleA": "Building scalable systems",
+    "titleB": "from database to interface.",
+    "subtitle": "Full Stack Software Engineer with 4+ years of experience shipping enterprise software for Mercedes-Benz and Deutsche Post — specialised in Go, React, TypeScript and cloud-native architecture.",
+    "cta": "Get in touch",
+    "downloadCv": "Download CV"
   },
   "about": {
     "label": "About",
-    "title": "Engineering that scales.",
-    "yearsExp": "Years of experience",
-    "dailyRequests": "Daily requests served",
-    "enterpriseClients": "Enterprise clients",
-    "languagesSpoken": "Languages"
+    "title": "A quick overview",
+    "summaryTitle": "Who I am",
+    "location": "Based in",
+    "locationValue": "Koblenz, Germany",
+    "permit": "German permanent residence — no sponsorship required",
+    "focus": "Current focus",
+    "focusValue": "High-performance Go services, React frontends and event-driven systems on Kubernetes",
+    "langTitle": "Languages",
+    "githubTitle": "Open source",
+    "githubCta": "Visit GitHub profile",
+    "repos": "repos",
+    "followers": "followers",
+    "statsYears": "Years of professional experience",
+    "statsClients": "Enterprise clients served",
+    "statsRequests": "Daily requests supported in production"
+  },
+  "stack": {
+    "label": "Technology",
+    "title": "The stack I work with"
   },
   "experience": {
     "label": "Experience",
-    "title": "Where I've worked",
+    "title": "Professional experience",
     "present": "Present"
   },
   "projects": {
     "label": "Projects",
-    "title": "Selected work",
+    "title": "Featured work",
     "clientProject": "Client project",
     "personalProject": "Personal project",
-    "viewRepo": "View repository"
-  },
-  "skills": {
-    "label": "Skills",
-    "title": "Tools of the trade"
-  },
-  "github": {
-    "label": "Open source",
-    "title": "Live from GitHub",
-    "repos": "Public repos",
-    "followers": "Followers",
-    "stars": "Total stars",
-    "viewProfile": "View GitHub profile",
-    "unavailable": "GitHub stats are warming up — check back shortly."
+    "viewRepo": "View repository",
+    "caseStudy": "Details"
   },
   "education": {
     "label": "Education",
-    "title": "Academic background",
+    "title": "Education & research",
     "thesis": "Thesis"
   },
   "contact": {
     "label": "Contact",
-    "title": "Let's build something together.",
-    "subtitle": "Have a role, a project, or just want to talk systems design? My inbox is open.",
+    "title": "Let's talk.",
+    "subtitle": "Whether it's a role, a project or a question about distributed systems — my inbox is always open.",
     "name": "Name",
     "email": "Email",
     "subject": "Subject",
@@ -65,16 +68,16 @@
     "success": "Message sent — I'll get back to you soon.",
     "rateLimited": "Too many messages, please try again in a minute.",
     "error": "Something went wrong. Email me directly instead.",
-    "orEmail": "or email me at"
-  },
-  "blog": {
-    "title": "Blog",
-    "comingSoon": "Coming soon",
-    "description": "Writing about Go, React, and distributed systems. First posts are in the works.",
-    "backHome": "Back home"
+    "orEmail": "Prefer email?"
   },
   "footer": {
-    "builtWith": "Built with React, TypeScript & Go",
+    "builtWith": "Built with Next.js, TypeScript & Go",
     "rights": "All rights reserved."
+  },
+  "a11y": {
+    "toggleTheme": "Toggle colour theme",
+    "toggleLanguage": "Switch language",
+    "openMenu": "Open menu",
+    "closeMenu": "Close menu"
   }
 }

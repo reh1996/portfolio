@@ -1,13 +1,14 @@
 # Portfolio — Rehan Ali Syed
 
-Personal portfolio website for a Full Stack Software Engineer. A modern, animated, bilingual (EN/DE) single-page site built as a real full-stack application: a **React + TypeScript** frontend talking to a **Go** REST API.
+Personal portfolio for a Full Stack Software Engineer. A premium, minimalist, bilingual (EN/DE) site in a Linear/Vercel-inspired **Midnight Violet** design — built as a real full-stack application: a **Next.js + TypeScript** frontend talking to a **Go** REST API.
 
 **Stack highlights**
 
 | Layer | Tech |
 | --- | --- |
-| Frontend | React 19, TypeScript, Vite, Tailwind CSS 4 |
-| Animation | Framer Motion, GSAP ScrollTrigger, Lenis smooth scroll |
+| Frontend | Next.js (App Router), TypeScript, Tailwind CSS 4 |
+| Animation | Motion (Framer Motion), Lenis smooth scroll, CSS spotlight/glow effects |
+| Theming | next-themes — dark-first with light mode |
 | i18n | react-i18next (English / German) |
 | Backend | Go 1.24, Chi router, structured logging (`slog`) |
 | Infra | Docker (distroless), docker-compose, GitHub Actions CI, Vercel + Fly.io |
@@ -16,21 +17,31 @@ Personal portfolio website for a Full Stack Software Engineer. A modern, animate
 
 ```
 portfolio/
-├── frontend/              # React + TS + Vite single-page app
-│   ├── src/sections/      # Hero, About, Experience, Projects, Skills, GitHub, Education, Contact
-│   ├── src/components/    # Cursor, Magnetic, Marquee, Reveal/SplitText, Nav, Footer
-│   ├── src/i18n/          # EN/DE UI translations
-│   └── src/data/          # Build-time content snapshot (fallback when API is cold)
-├── backend/               # Go REST API
-│   ├── cmd/server/        # Entrypoint with graceful shutdown
+├── frontend/                  # Next.js App Router
+│   └── src/
+│       ├── app/               # Layout (SEO metadata, fonts), page, OG image
+│       ├── components/
+│       │   ├── sections/      # Hero, About (bento), Stack, Experience, Projects, Education, Contact
+│       │   └── ui/            # Spotlight, GlowCard, Marquee, Reveal, SectionHeading
+│       ├── i18n/              # EN/DE UI translations
+│       ├── lib/               # API client, types, hooks
+│       └── data/              # Build-time content snapshot (fallback when API is cold)
+├── backend/                   # Go REST API
+│   ├── cmd/server/            # Entrypoint with graceful shutdown
 │   └── internal/
-│       ├── api/           # Router, config, CORS
-│       ├── content/       # Bilingual résumé content served as JSON
-│       ├── github/        # GitHub stats proxy with in-memory cache
-│       ├── contact/       # Contact form: validation + optional webhook forward
-│       └── middleware/    # Structured request logging, per-IP rate limiting
-└── .github/workflows/     # CI: lint, build, test, docker
+│       ├── api/               # Router, config, CORS
+│       ├── content/           # Bilingual résumé content served as JSON
+│       ├── github/            # GitHub stats proxy with in-memory cache
+│       ├── contact/           # Contact form: validation + optional webhook forward
+│       └── middleware/        # Structured request logging, per-IP rate limiting
+└── .github/workflows/         # CI: lint, build, test, docker
 ```
+
+### Design system
+
+- **Palette (dark)**: background `#09090B`, surface `#111116`, border `#27272A`, accent `#8B5CF6`, secondary `#22D3EE`, text `#F4F4F5` / `#A1A1AA`
+- **Typography**: Space Grotesk (headings), Inter (body), JetBrains Mono (labels) — self-hosted via `next/font`
+- **Motion**: spotlight hero, staggered entrances, scroll reveals, glow-border cards, animated timeline — all respecting `prefers-reduced-motion`
 
 ### API
 
@@ -54,7 +65,7 @@ The frontend bundles a snapshot of the content endpoints, so the site renders in
 # Backend (http://localhost:8080)
 cd backend && go run ./cmd/server
 
-# Frontend (http://localhost:5174)
+# Frontend (http://localhost:3000)
 cd frontend && npm install && npm run dev
 ```
 
@@ -69,22 +80,24 @@ docker compose up
 | Variable | Default | Purpose |
 | --- | --- | --- |
 | `PORT` | `8080` | Listen port |
-| `ALLOWED_ORIGINS` | localhost dev origins | Comma-separated CORS allowlist |
+| `ALLOWED_ORIGINS` | `http://localhost:3000` | Comma-separated CORS allowlist |
 | `GITHUB_USERNAME` | `reh1996` | GitHub profile to proxy |
 | `GITHUB_TOKEN` | — | Optional; raises GitHub API rate limits |
 | `CONTACT_WEBHOOK_URL` | — | Optional; forwards contact messages (Discord/Slack-style webhook) |
 
 ### Frontend configuration
 
-Copy `frontend/.env.example` to `frontend/.env` and set `VITE_API_URL` to the API base URL.
+Copy `frontend/.env.example` to `frontend/.env.local`:
+
+- `NEXT_PUBLIC_API_URL` — Go API base URL
+- `NEXT_PUBLIC_SITE_URL` — canonical URL for SEO metadata
 
 ## Deployment
 
 **Frontend → Vercel**
 
-1. Import the repo on Vercel, set the root directory to `frontend`.
-2. Set env var `VITE_API_URL` to the deployed API URL (e.g. `https://rehan-portfolio-api.fly.dev`).
-3. `vercel.json` already handles the SPA rewrites.
+1. Import the repo on Vercel; set the root directory to `frontend` (Next.js is auto-detected).
+2. Set `NEXT_PUBLIC_API_URL` to the deployed API URL (e.g. `https://rehan-portfolio-api.fly.dev`) and `NEXT_PUBLIC_SITE_URL` to your site URL.
 
 **Backend → Fly.io**
 
@@ -106,6 +119,6 @@ CI (GitHub Actions) runs lint, build and tests for both apps plus a Docker image
 
 ## Roadmap
 
-- [ ] Blog (route scaffolded at `/blog`)
+- [ ] Blog
 - [ ] OpenAPI spec for the API
 - [ ] Visitor analytics endpoint

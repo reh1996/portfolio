@@ -1,4 +1,0 @@
-{
-  "$schema": "https://openapi.vercel.sh/vercel.json",
-  "rewrites": [{ "source": "/((?!resume\\.pdf|favicon\\.svg|assets/).*)", "destination": "/index.html" }]
-}

@@ -56,8 +56,22 @@ portfolio/
 | `GET /api/v1/github/repos` | Live GitHub repos (cached 10 min) |
 | `GET /api/v1/github/stats` | Aggregate GitHub stats (cached 10 min) |
 | `POST /api/v1/contact` | Contact form (rate limited: 5/min/IP) |
+| `GET /api/v1/admin/content` | Full editable content (bearer token) |
+| `PUT /api/v1/admin/content/{section}` | Update a section (bearer token) |
 
 The frontend bundles a snapshot of the content endpoints, so the site renders instantly and stays fully functional even when the API is unreachable — live data (GitHub stats, contact form) hydrates on top.
+
+### Content admin
+
+A hidden, no-index admin panel lives at **`/admin`**. It provides form-based editors
+(add/remove/reorder, bilingual fields) for every content section and saves through the
+token-protected admin API.
+
+1. Set `ADMIN_TOKEN` on the backend (admin endpoints are disabled without it).
+2. Open `/admin`, paste the token, edit and save — changes go live immediately.
+3. Edits persist to `CONTENT_FILE` (default `content.json`, gitignored). When the file
+   is absent the API serves the embedded resume defaults. On Fly.io, mount a volume
+   and set `CONTENT_FILE=/data/content.json` so edits survive deploys.
 
 ## Development
 
@@ -84,6 +98,8 @@ docker compose up
 | `GITHUB_USERNAME` | `reh1996` | GitHub profile to proxy |
 | `GITHUB_TOKEN` | — | Optional; raises GitHub API rate limits |
 | `CONTACT_WEBHOOK_URL` | — | Optional; forwards contact messages (Discord/Slack-style webhook) |
+| `ADMIN_TOKEN` | — | Optional; enables the `/admin` content editor |
+| `CONTENT_FILE` | `content.json` | Where admin edits are persisted |
 
 ### Frontend configuration
 

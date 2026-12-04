@@ -12,6 +12,8 @@ type Config struct {
 	GitHubUsername string
 	GitHubToken    string // optional, raises rate limits
 	ContactWebhook string // optional, e.g. a Discord/Slack webhook for contact messages
+	AdminToken     string // optional; admin content editing is disabled when empty
+	ContentFile    string // optional; path where edited content is persisted
 }
 
 func LoadConfig() Config {
@@ -20,6 +22,8 @@ func LoadConfig() Config {
 		GitHubUsername: getEnv("GITHUB_USERNAME", "reh1996"),
 		GitHubToken:    os.Getenv("GITHUB_TOKEN"),
 		ContactWebhook: os.Getenv("CONTACT_WEBHOOK_URL"),
+		AdminToken:     os.Getenv("ADMIN_TOKEN"),
+		ContentFile:    getEnv("CONTENT_FILE", "content.json"),
 	}
 
 	origins := getEnv("ALLOWED_ORIGINS", "http://localhost:3000")

@@ -9,6 +9,7 @@ services:
       ALLOWED_ORIGINS: http://localhost:3000
       # CONTACT_WEBHOOK_URL: https://discord.com/api/webhooks/...
       # GITHUB_TOKEN: ghp_...
+      # ADMIN_TOKEN: change-me   # enables /admin content editing
 
   web:
     image: node:22-alpine

@@ -17,3 +17,6 @@ backend/server
 # Logs
 *.log
 coverage/
+
+# Runtime content (edited via /admin)
+backend/content.json

@@ -61,9 +61,3 @@ type Education struct {
 	End         string `json:"end"`
 	Thesis      L      `json:"thesis,omitempty"`
 }
-
-func GetProfile() Profile       { return profile }
-func GetExperience() []Experience { return experience }
-func GetProjects() []Project    { return projects }
-func GetSkills() []SkillCategory { return skills }
-func GetEducation() []Education { return education }

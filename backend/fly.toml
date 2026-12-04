@@ -9,8 +9,17 @@ primary_region = "fra"
 [env]
   PORT = "8080"
   GITHUB_USERNAME = "reh1996"
+  # Persist admin edits across deploys by mounting a volume (fly volumes create data)
+  # and pointing CONTENT_FILE at it:
+  # CONTENT_FILE = "/data/content.json"
   # Set ALLOWED_ORIGINS to your Vercel domain(s), comma-separated:
   # ALLOWED_ORIGINS = "https://your-domain.vercel.app"
+  # Set the admin token as a secret, not here:
+  # fly secrets set ADMIN_TOKEN=<long-random-string>
+
+# [mounts]
+#   source = "data"
+#   destination = "/data"
 
 [http_service]
   internal_port = 8080

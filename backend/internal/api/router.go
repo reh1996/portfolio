@@ -9,6 +9,7 @@ import (
 	chimw "github.com/go-chi/chi/v5/middleware"
 	"github.com/go-chi/cors"
 
+	"github.com/reh1996/portfolio/backend/internal/admin"
 	"github.com/reh1996/portfolio/backend/internal/contact"
 	"github.com/reh1996/portfolio/backend/internal/content"
 	"github.com/reh1996/portfolio/backend/internal/github"
@@ -25,31 +26,41 @@ func NewRouter(cfg Config) http.Handler {
 	r.Use(middleware.SlogLogger)
 	r.Use(cors.Handler(cors.Options{
 		AllowedOrigins:   cfg.AllowedOrigins,
-		AllowedMethods:   []string{"GET", "POST", "OPTIONS"},
-		AllowedHeaders:   []string{"Accept", "Content-Type"},
+		AllowedMethods:   []string{"GET", "POST", "PUT", "OPTIONS"},
+		AllowedHeaders:   []string{"Accept", "Content-Type", "Authorization"},
 		AllowCredentials: false,
 		MaxAge:           300,
 	}))
 
+	store := content.NewStore(cfg.ContentFile)
 	gh := github.NewClient(cfg.GitHubUsername, cfg.GitHubToken, 10*time.Minute)
 	contactHandler := contact.NewHandler(cfg.ContactWebhook)
 	contactLimiter := middleware.NewRateLimiter(5, time.Minute)
+	adminHandler := admin.NewHandler(store, cfg.AdminToken)
+	adminLimiter := middleware.NewRateLimiter(30, time.Minute)
 
 	r.Get("/healthz", func(w http.ResponseWriter, _ *http.Request) {
 		writeJSON(w, http.StatusOK, map[string]string{"status": "ok"})
 	})
 
 	r.Route("/api/v1", func(r chi.Router) {
-		r.Get("/profile", contentHandler(content.GetProfile))
-		r.Get("/experience", contentHandler(content.GetExperience))
-		r.Get("/projects", contentHandler(content.GetProjects))
-		r.Get("/skills", contentHandler(content.GetSkills))
-		r.Get("/education", contentHandler(content.GetEducation))
+		r.Get("/profile", contentHandler(store.Profile))
+		r.Get("/experience", contentHandler(store.Experience))
+		r.Get("/projects", contentHandler(store.Projects))
+		r.Get("/skills", contentHandler(store.Skills))
+		r.Get("/education", contentHandler(store.Education))
 
 		r.Get("/github/repos", gh.ReposHandler)
 		r.Get("/github/stats", gh.StatsHandler)
 
 		r.With(contactLimiter.Middleware).Post("/contact", contactHandler.Submit)
+
+		r.Route("/admin", func(r chi.Router) {
+			r.Use(adminLimiter.Middleware)
+			r.Use(adminHandler.Auth)
+			r.Get("/content", adminHandler.GetContent)
+			r.Put("/content/{section}", adminHandler.PutSection)
+		})
 	})
 
 	return r

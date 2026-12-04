@@ -1,0 +1,80 @@
+{
+  "nav": {
+    "about": "Über mich",
+    "experience": "Erfahrung",
+    "projects": "Projekte",
+    "skills": "Skills",
+    "contact": "Kontakt",
+    "blog": "Blog"
+  },
+  "hero": {
+    "available": "Offen für neue Chancen",
+    "role": "Full-Stack-Softwareentwickler",
+    "viewWork": "Projekte ansehen",
+    "downloadResume": "Lebenslauf herunterladen",
+    "scroll": "Scrollen"
+  },
+  "about": {
+    "label": "Über mich",
+    "title": "Engineering, das skaliert.",
+    "yearsExp": "Jahre Erfahrung",
+    "dailyRequests": "Tägliche Anfragen",
+    "enterpriseClients": "Enterprise-Kunden",
+    "languagesSpoken": "Sprachen"
+  },
+  "experience": {
+    "label": "Erfahrung",
+    "title": "Berufserfahrung",
+    "present": "Heute"
+  },
+  "projects": {
+    "label": "Projekte",
+    "title": "Ausgewählte Arbeiten",
+    "clientProject": "Kundenprojekt",
+    "personalProject": "Eigenes Projekt",
+    "viewRepo": "Repository ansehen"
+  },
+  "skills": {
+    "label": "Skills",
+    "title": "Mein Werkzeugkasten"
+  },
+  "github": {
+    "label": "Open Source",
+    "title": "Live von GitHub",
+    "repos": "Öffentliche Repos",
+    "followers": "Follower",
+    "stars": "Sterne gesamt",
+    "viewProfile": "GitHub-Profil ansehen",
+    "unavailable": "GitHub-Statistiken werden geladen — bitte später erneut versuchen."
+  },
+  "education": {
+    "label": "Ausbildung",
+    "title": "Akademischer Werdegang",
+    "thesis": "Abschlussarbeit"
+  },
+  "contact": {
+    "label": "Kontakt",
+    "title": "Lass uns etwas gemeinsam bauen.",
+    "subtitle": "Eine Stelle, ein Projekt oder einfach Lust auf Systemdesign-Gespräche? Mein Postfach ist offen.",
+    "name": "Name",
+    "email": "E-Mail",
+    "subject": "Betreff",
+    "message": "Nachricht",
+    "send": "Nachricht senden",
+    "sending": "Wird gesendet…",
+    "success": "Nachricht gesendet — ich melde mich bald.",
+    "rateLimited": "Zu viele Nachrichten, bitte in einer Minute erneut versuchen.",
+    "error": "Etwas ist schiefgelaufen. Schreib mir direkt eine E-Mail.",
+    "orEmail": "oder per E-Mail an"
+  },
+  "blog": {
+    "title": "Blog",
+    "comingSoon": "Demnächst",
+    "description": "Artikel über Go, React und verteilte Systeme. Die ersten Beiträge sind in Arbeit.",
+    "backHome": "Zur Startseite"
+  },
+  "footer": {
+    "builtWith": "Gebaut mit React, TypeScript & Go",
+    "rights": "Alle Rechte vorbehalten."
+  }
+}

@@ -1,0 +1,80 @@
+{
+  "nav": {
+    "about": "About",
+    "experience": "Experience",
+    "projects": "Projects",
+    "skills": "Skills",
+    "contact": "Contact",
+    "blog": "Blog"
+  },
+  "hero": {
+    "available": "Open to opportunities",
+    "role": "Full Stack Software Engineer",
+    "viewWork": "View work",
+    "downloadResume": "Download résumé",
+    "scroll": "Scroll"
+  },
+  "about": {
+    "label": "About",
+    "title": "Engineering that scales.",
+    "yearsExp": "Years of experience",
+    "dailyRequests": "Daily requests served",
+    "enterpriseClients": "Enterprise clients",
+    "languagesSpoken": "Languages"
+  },
+  "experience": {
+    "label": "Experience",
+    "title": "Where I've worked",
+    "present": "Present"
+  },
+  "projects": {
+    "label": "Projects",
+    "title": "Selected work",
+    "clientProject": "Client project",
+    "personalProject": "Personal project",
+    "viewRepo": "View repository"
+  },
+  "skills": {
+    "label": "Skills",
+    "title": "Tools of the trade"
+  },
+  "github": {
+    "label": "Open source",
+    "title": "Live from GitHub",
+    "repos": "Public repos",
+    "followers": "Followers",
+    "stars": "Total stars",
+    "viewProfile": "View GitHub profile",
+    "unavailable": "GitHub stats are warming up — check back shortly."
+  },
+  "education": {
+    "label": "Education",
+    "title": "Academic background",
+    "thesis": "Thesis"
+  },
+  "contact": {
+    "label": "Contact",
+    "title": "Let's build something together.",
+    "subtitle": "Have a role, a project, or just want to talk systems design? My inbox is open.",
+    "name": "Name",
+    "email": "Email",
+    "subject": "Subject",
+    "message": "Message",
+    "send": "Send message",
+    "sending": "Sending…",
+    "success": "Message sent — I'll get back to you soon.",
+    "rateLimited": "Too many messages, please try again in a minute.",
+    "error": "Something went wrong. Email me directly instead.",
+    "orEmail": "or email me at"
+  },
+  "blog": {
+    "title": "Blog",
+    "comingSoon": "Coming soon",
+    "description": "Writing about Go, React, and distributed systems. First posts are in the works.",
+    "backHome": "Back home"
+  },
+  "footer": {
+    "builtWith": "Built with React, TypeScript & Go",
+    "rights": "All rights reserved."
+  }
+}

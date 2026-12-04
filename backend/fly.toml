@@ -1,0 +1,26 @@
+# Fly.io configuration for the portfolio Go API.
+# Deploy with: fly launch --copy-config  (then: fly deploy)
+app = "rehan-portfolio-api"
+primary_region = "fra"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "8080"
+  GITHUB_USERNAME = "reh1996"
+  # Set ALLOWED_ORIGINS to your Vercel domain(s), comma-separated:
+  # ALLOWED_ORIGINS = "https://your-domain.vercel.app"
+
+[http_service]
+  internal_port = 8080
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
+
+[[http_service.checks]]
+  interval = "30s"
+  timeout = "5s"
+  method = "GET"
+  path = "/healthz"

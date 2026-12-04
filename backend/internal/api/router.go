@@ -1,0 +1,69 @@
+package api
+
+import (
+	"encoding/json"
+	"net/http"
+	"time"
+
+	"github.com/go-chi/chi/v5"
+	chimw "github.com/go-chi/chi/v5/middleware"
+	"github.com/go-chi/cors"
+
+	"github.com/reh1996/portfolio/backend/internal/contact"
+	"github.com/reh1996/portfolio/backend/internal/content"
+	"github.com/reh1996/portfolio/backend/internal/github"
+	"github.com/reh1996/portfolio/backend/internal/middleware"
+)
+
+func NewRouter(cfg Config) http.Handler {
+	r := chi.NewRouter()
+
+	r.Use(chimw.RealIP)
+	r.Use(chimw.RequestID)
+	r.Use(chimw.Recoverer)
+	r.Use(chimw.Timeout(30 * time.Second))
+	r.Use(middleware.SlogLogger)
+	r.Use(cors.Handler(cors.Options{
+		AllowedOrigins:   cfg.AllowedOrigins,
+		AllowedMethods:   []string{"GET", "POST", "OPTIONS"},
+		AllowedHeaders:   []string{"Accept", "Content-Type"},
+		AllowCredentials: false,
+		MaxAge:           300,
+	}))
+
+	gh := github.NewClient(cfg.GitHubUsername, cfg.GitHubToken, 10*time.Minute)
+	contactHandler := contact.NewHandler(cfg.ContactWebhook)
+	contactLimiter := middleware.NewRateLimiter(5, time.Minute)
+
+	r.Get("/healthz", func(w http.ResponseWriter, _ *http.Request) {
+		writeJSON(w, http.StatusOK, map[string]string{"status": "ok"})
+	})
+
+	r.Route("/api/v1", func(r chi.Router) {
+		r.Get("/profile", contentHandler(content.GetProfile))
+		r.Get("/experience", contentHandler(content.GetExperience))
+		r.Get("/projects", contentHandler(content.GetProjects))
+		r.Get("/skills", contentHandler(content.GetSkills))
+		r.Get("/education", contentHandler(content.GetEducation))
+
+		r.Get("/github/repos", gh.ReposHandler)
+		r.Get("/github/stats", gh.StatsHandler)
+
+		r.With(contactLimiter.Middleware).Post("/contact", contactHandler.Submit)
+	})
+
+	return r
+}
+
+func contentHandler[T any](get func() T) http.HandlerFunc {
+	return func(w http.ResponseWriter, _ *http.Request) {
+		w.Header().Set("Cache-Control", "public, max-age=300")
+		writeJSON(w, http.StatusOK, get())
+	}
+}
+
+func writeJSON(w http.ResponseWriter, status int, v any) {
+	w.Header().Set("Content-Type", "application/json; charset=utf-8")
+	w.WriteHeader(status)
+	_ = json.NewEncoder(w).Encode(v)
+}

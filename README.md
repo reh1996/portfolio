@@ -54,7 +54,7 @@ The frontend bundles a snapshot of the content endpoints, so the site renders in
 # Backend (http://localhost:8080)
 cd backend && go run ./cmd/server
 
-# Frontend (http://localhost:5173)
+# Frontend (http://localhost:5174)
 cd frontend && npm install && npm run dev
 ```
 

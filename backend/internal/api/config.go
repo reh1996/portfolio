@@ -22,7 +22,7 @@ func LoadConfig() Config {
 		ContactWebhook: os.Getenv("CONTACT_WEBHOOK_URL"),
 	}
 
-	origins := getEnv("ALLOWED_ORIGINS", "http://localhost:5173,http://localhost:4173")
+	origins := getEnv("ALLOWED_ORIGINS", "http://localhost:5174,http://localhost:4174")
 	for _, o := range strings.Split(origins, ",") {
 		if o = strings.TrimSpace(o); o != "" {
 			cfg.AllowedOrigins = append(cfg.AllowedOrigins, o)

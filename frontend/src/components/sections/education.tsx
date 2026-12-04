@@ -6,6 +6,7 @@ import { useLocalized } from "@/lib/locale";
 import { SectionHeading } from "../ui/section-heading";
 import { Reveal } from "../ui/reveal";
 import { Card } from "../ui/card";
+import { TiltCard } from "../ui/tilt-card";
 
 export function Education({ items }: { items: Edu[] }) {
   const { t } = useTranslation();
@@ -18,7 +19,8 @@ export function Education({ items }: { items: Edu[] }) {
       <div className="grid gap-4 md:grid-cols-2">
         {items.map((edu, i) => (
           <Reveal key={edu.institution} delay={i * 0.08}>
-            <Card className="h-full p-6 md:p-8">
+            <TiltCard className="h-full">
+              <Card className="h-full p-6 md:p-8">
               <div className="mb-3 flex items-baseline justify-between gap-4">
                 <h3 className="display text-xl text-ink md:text-2xl">{loc(edu.degree)}</h3>
                 <span className="shrink-0 font-mono text-xs text-muted">
@@ -33,7 +35,8 @@ export function Education({ items }: { items: Edu[] }) {
                   {loc(edu.thesis)}
                 </p>
               )}
-            </Card>
+              </Card>
+            </TiltCard>
           </Reveal>
         ))}
       </div>

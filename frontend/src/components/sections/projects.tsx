@@ -7,6 +7,7 @@ import type { Project } from "@/lib/types";
 import { useLocalized } from "@/lib/locale";
 import { SectionHeading } from "../ui/section-heading";
 import { Reveal } from "../ui/reveal";
+import { HoverPill } from "../ui/hover-pill";
 
 export function Projects({ items }: { items: Project[] }) {
   const { t } = useTranslation();
@@ -17,8 +18,9 @@ export function Projects({ items }: { items: Project[] }) {
     <section id="projects" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-20 md:py-28">
       <SectionHeading label={t("projects.label")} title={t("projects.title")} />
 
-      <div className="border-t border-line">
-        {items.map((p, i) => {
+      <HoverPill label={openSlug ? "Close" : "Open"}>
+        <div className="border-t border-line">
+          {items.map((p, i) => {
           const open = openSlug === p.slug;
           return (
             <Reveal key={p.slug}>
@@ -104,7 +106,8 @@ export function Projects({ items }: { items: Project[] }) {
             </Reveal>
           );
         })}
-      </div>
+        </div>
+      </HoverPill>
     </section>
   );
 }

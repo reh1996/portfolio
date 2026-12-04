@@ -26,3 +26,18 @@ export function useScrolled(threshold = 24) {
     () => false,
   );
 }
+
+function subscribePointer(callback: () => void) {
+  const mql = window.matchMedia("(pointer: fine)");
+  mql.addEventListener("change", callback);
+  return () => mql.removeEventListener("change", callback);
+}
+
+/** True on pointer-capable (mouse/trackpad) devices; false during SSR. */
+export function usePointerFine() {
+  return useSyncExternalStore(
+    subscribePointer,
+    () => window.matchMedia("(pointer: fine)").matches,
+    () => false,
+  );
+}

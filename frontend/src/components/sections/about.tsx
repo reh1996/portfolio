@@ -5,6 +5,7 @@ import type { Profile } from "@/lib/types";
 import { useLocalized } from "@/lib/locale";
 import { Reveal } from "../ui/reveal";
 import { Card } from "../ui/card";
+import { TiltCard } from "../ui/tilt-card";
 
 export function About({ profile }: { profile: Profile }) {
   const { t } = useTranslation();
@@ -27,7 +28,8 @@ export function About({ profile }: { profile: Profile }) {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <Card className="p-6 md:p-8">
+          <TiltCard>
+            <Card className="p-6 md:p-8">
             <h3 className="display mb-5 text-xl text-ink">{t("about.facts")}</h3>
             <dl className="space-y-4 text-sm">
               <div className="flex justify-between gap-6 border-b border-line pb-4">
@@ -57,7 +59,8 @@ export function About({ profile }: { profile: Profile }) {
                 </dd>
               </div>
             </dl>
-          </Card>
+            </Card>
+          </TiltCard>
         </Reveal>
       </div>
     </section>

@@ -4,6 +4,7 @@ import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
 import { motion, AnimatePresence } from "motion/react";
 import { ThemeToggle } from "./theme-toggle";
+import { ScrollProgress } from "./ui/scroll-progress";
 import { useMounted, useScrolled } from "@/lib/hooks";
 
 const sections = ["about", "stack", "experience", "projects", "education", "contact"] as const;
@@ -28,6 +29,7 @@ export function Nav({ email }: { email: string }) {
 
   return (
     <>
+      <ScrollProgress />
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-colors duration-300 ${
           scrolled && !open ? "border-b border-line bg-bg/85 backdrop-blur-md" : "border-b border-transparent"

@@ -8,6 +8,7 @@ import { api } from "@/lib/api";
 import { SectionHeading } from "../ui/section-heading";
 import { Reveal } from "../ui/reveal";
 import { Card } from "../ui/card";
+import { Magnetic } from "../ui/magnetic";
 
 type Status = "idle" | "sending" | "success" | "rate_limited" | "error";
 
@@ -95,13 +96,15 @@ export function Contact({ profile }: { profile: Profile }) {
                 <textarea id="contact-message" name="message" required minLength={10} rows={5} className={`${inputCls} resize-none`} />
               </div>
               <div className="flex flex-wrap items-center gap-4">
-                <button
-                  type="submit"
-                  disabled={status === "sending"}
-                  className="bg-accent-fill flex h-12 items-center rounded px-8 font-display text-lg tracking-wide text-[#212121] uppercase transition-transform hover:-translate-y-0.5 disabled:opacity-60"
-                >
-                  {status === "sending" ? t("contact.sending") : t("contact.send")}
-                </button>
+                <Magnetic strength={0.2}>
+                  <button
+                    type="submit"
+                    disabled={status === "sending"}
+                    className="bg-accent-fill flex h-12 items-center rounded px-8 font-display text-lg tracking-wide text-[#212121] uppercase transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+                  >
+                    {status === "sending" ? t("contact.sending") : t("contact.send")}
+                  </button>
+                </Magnetic>
                 <span role="status" aria-live="polite">
                   {status === "success" && (
                     <motion.span initial={{ opacity: 0, x: -6 }} animate={{ opacity: 1, x: 0 }} className="text-accent text-sm">

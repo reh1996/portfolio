@@ -1,6 +1,7 @@
 import { Reveal } from "./reveal";
+import { SplitText } from "./split-text";
 
-/** Editorial section heading: mono label + huge condensed Anton title. */
+/** Editorial section heading: mono label + masked Anton title reveal. */
 export function SectionHeading({ label, title }: { label: string; title: string }) {
   return (
     <div className="mb-12 md:mb-16">
@@ -9,9 +10,9 @@ export function SectionHeading({ label, title }: { label: string; title: string 
           _ <span className="uppercase">{label}</span>
         </span>
       </Reveal>
-      <Reveal delay={0.07}>
-        <h2 className="display text-4xl text-ink sm:text-5xl md:text-6xl">{title}</h2>
-      </Reveal>
+      <h2 className="display text-4xl text-ink sm:text-5xl md:text-6xl">
+        <SplitText text={title} />
+      </h2>
     </div>
   );
 }

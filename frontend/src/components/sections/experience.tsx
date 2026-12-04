@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { useTranslation } from "react-i18next";
-import { motion, AnimatePresence } from "motion/react";
+import { motion, AnimatePresence, useReducedMotion, useScroll, useSpring } from "motion/react";
 import type { Experience as Exp } from "@/lib/types";
 import { useLocalized } from "@/lib/locale";
 import { SectionHeading } from "../ui/section-heading";
@@ -24,12 +24,23 @@ export function Experience({ items }: { items: Exp[] }) {
   const { t, i18n } = useTranslation();
   const loc = useLocalized();
   const [openCompany, setOpenCompany] = useState<string | null>(items[0]?.company ?? null);
+  const reduced = useReducedMotion();
+  const listRef = useRef<HTMLDivElement>(null);
+  const { scrollYProgress } = useScroll({ target: listRef, offset: ["start 75%", "end 55%"] });
+  const progress = useSpring(scrollYProgress, { stiffness: 90, damping: 28 });
 
   return (
     <section id="experience" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-20 md:py-28">
       <SectionHeading label={t("experience.label")} title={t("experience.title")} />
 
-      <div className="border-t border-line">
+      <div ref={listRef} className="relative border-t border-line md:pl-10">
+        {/* scroll-linked timeline spine */}
+        <div className="absolute top-0 bottom-0 left-0 hidden w-px bg-line md:block" aria-hidden>
+          <motion.div
+            className="bg-accent h-full w-px origin-top will-change-transform"
+            style={{ scaleY: reduced ? 1 : progress }}
+          />
+        </div>
         {items.map((exp) => {
           const open = openCompany === exp.company;
           return (

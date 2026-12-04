@@ -31,7 +31,7 @@ export function Portfolio() {
 
   return (
     <>
-      <Nav />
+      <Nav email={content.profile.email} />
       <main>
         <Hero />
         <About profile={content.profile} />

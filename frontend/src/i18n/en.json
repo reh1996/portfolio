@@ -8,43 +8,40 @@
     "contact": "Contact"
   },
   "hero": {
-    "badge": "Open to opportunities · Koblenz, Germany",
-    "titleA": "Building scalable systems",
-    "titleB": "from database to interface.",
-    "subtitle": "Full Stack Software Engineer with 4+ years of experience shipping enterprise software for Mercedes-Benz and Deutsche Post — specialised in Go, React, TypeScript and cloud-native architecture.",
-    "cta": "Get in touch",
-    "downloadCv": "Download CV"
+    "badge": "Available for full-time opportunities",
+    "titleA": "Full-Stack",
+    "titleB": "Developer",
+    "subtitle": "Hi! I'm Rehan. A Full Stack Software Engineer with 4+ years of experience building high-performance, scalable enterprise software for Mercedes-Benz and Deutsche Post — with Go, React and TypeScript.",
+    "cta": "Let's Talk",
+    "downloadCv": "My Resume",
+    "statsYears": "Years of Experience",
+    "statsClients": "Enterprise Clients",
+    "statsRequests": "Daily Requests Served"
   },
   "about": {
     "label": "About",
-    "title": "A quick overview",
-    "summaryTitle": "Who I am",
+    "thisIsMe": "This is me.",
+    "statement": "I believe great software is engineered end to end — fast backends, reliable infrastructure and interfaces people actually enjoy using.",
+    "hiIm": "Hi, I'm Rehan.",
+    "facts": "Quick facts",
     "location": "Based in",
     "locationValue": "Koblenz, Germany",
     "permit": "German permanent residence — no sponsorship required",
-    "focus": "Current focus",
-    "focusValue": "High-performance Go services, React frontends and event-driven systems on Kubernetes",
     "langTitle": "Languages",
-    "githubTitle": "Open source",
-    "githubCta": "Visit GitHub profile",
-    "repos": "repos",
-    "followers": "followers",
-    "statsYears": "Years of professional experience",
-    "statsClients": "Enterprise clients served",
-    "statsRequests": "Daily requests supported in production"
+    "githubCta": "Visit GitHub profile"
   },
   "stack": {
-    "label": "Technology",
-    "title": "The stack I work with"
+    "label": "Stack",
+    "title": "My Stack"
   },
   "experience": {
     "label": "Experience",
-    "title": "Professional experience",
+    "title": "My Experience",
     "present": "Present"
   },
   "projects": {
     "label": "Projects",
-    "title": "Featured work",
+    "title": "Selected Projects",
     "clientProject": "Client project",
     "personalProject": "Personal project",
     "viewRepo": "View repository",
@@ -52,12 +49,12 @@
   },
   "education": {
     "label": "Education",
-    "title": "Education & research",
+    "title": "Education",
     "thesis": "Thesis"
   },
   "contact": {
     "label": "Contact",
-    "title": "Let's talk.",
+    "title": "Let's Talk",
     "subtitle": "Whether it's a role, a project or a question about distributed systems — my inbox is always open.",
     "name": "Name",
     "email": "Email",

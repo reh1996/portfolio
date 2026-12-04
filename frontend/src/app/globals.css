@@ -2,27 +2,27 @@
 
 @custom-variant dark (&:where(.dark, .dark *));
 
-/* Midnight Violet palette — light theme values on :root, dark overrides below */
+/* Neon Terminal palette — light theme on :root, dark (default) overrides below */
 :root {
-  --bg: #fafafa;
+  --bg: #f4f4f3;
   --surface: #ffffff;
-  --line: #e4e4e7;
-  --ink: #18181b;
-  --muted: #52525b;
-  --accent: #7c3aed;
-  --accent-2: #0891b2;
-  --glow: rgba(124, 58, 237, 0.18);
+  --line: #d9d9d6;
+  --ink: #212121;
+  --muted: #5c5c5c;
+  --accent: #00a838;
+  --accent-fill: #00d447;
+  --error: #d93025;
 }
 
 .dark {
-  --bg: #09090b;
-  --surface: #111116;
-  --line: #27272a;
-  --ink: #f4f4f5;
-  --muted: #a1a1aa;
-  --accent: #8b5cf6;
-  --accent-2: #22d3ee;
-  --glow: rgba(139, 92, 246, 0.25);
+  --bg: #1b1b1b;
+  --surface: #212121;
+  --line: #374151;
+  --ink: #dedede;
+  --muted: #b3b3b3;
+  --accent: #00f050;
+  --accent-fill: #00f050;
+  --error: #ff5a5f;
 }
 
 @theme inline {
@@ -32,10 +32,11 @@
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-accent: var(--accent);
-  --color-accent-2: var(--accent-2);
+  --color-accent-fill: var(--accent-fill);
+  --color-error: var(--error);
 
-  --font-display: var(--font-space-grotesk), ui-sans-serif, system-ui, sans-serif;
-  --font-body: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-anton), ui-sans-serif, system-ui, sans-serif;
+  --font-body: var(--font-roboto-flex), ui-sans-serif, system-ui, sans-serif;
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
@@ -60,59 +61,30 @@ body {
 }
 
 ::selection {
-  background: var(--accent);
-  color: #fff;
+  background: var(--accent-fill);
+  color: #212121;
 }
 
-/* ---- Hero grid background ---- */
-.bg-grid {
-  background-image:
-    linear-gradient(to right, var(--line) 1px, transparent 1px),
-    linear-gradient(to bottom, var(--line) 1px, transparent 1px);
-  background-size: 64px 64px;
-  mask-image: radial-gradient(ellipse 80% 60% at 50% 0%, black 40%, transparent 100%);
+/* Condensed, architectural display type (Anton) */
+.display {
+  @apply font-display uppercase;
+  line-height: 1.05;
+  letter-spacing: 0;
 }
 
-/* ---- Marquee ---- */
+/* Vertical email rail text */
+.rail-text {
+  writing-mode: vertical-rl;
+  text-orientation: mixed;
+}
+
+/* ---- Neon marquee strip ---- */
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
 .animate-marquee {
-  animation: marquee 36s linear infinite;
-}
-.marquee-mask {
-  mask-image: linear-gradient(to right, transparent, black 12%, black 88%, transparent);
-}
-
-/* ---- Card hover glow (border tracks the pointer) ---- */
-.glow-card {
-  position: relative;
-  transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.3s ease;
-}
-.glow-card::before {
-  content: "";
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: radial-gradient(
-    240px circle at var(--mouse-x, 50%) var(--mouse-y, 50%),
-    var(--accent),
-    transparent 70%
-  );
-  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
-}
-.glow-card:hover::before {
-  opacity: 1;
-}
-.glow-card:hover {
-  transform: translateY(-4px);
+  animation: marquee 24s linear infinite;
 }
 
 /* ---- Accessibility: respect reduced motion ---- */
@@ -129,9 +101,8 @@ body {
   }
 }
 
-/* Focus visibility for keyboard navigation */
+/* Keyboard focus visibility */
 :focus-visible {
   outline: 2px solid var(--accent);
   outline-offset: 3px;
-  border-radius: 4px;
 }

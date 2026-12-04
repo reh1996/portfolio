@@ -7,7 +7,6 @@ import type { Project } from "@/lib/types";
 import { useLocalized } from "@/lib/locale";
 import { SectionHeading } from "../ui/section-heading";
 import { Reveal } from "../ui/reveal";
-import { GlowCard } from "../ui/glow-card";
 
 export function Projects({ items }: { items: Project[] }) {
   const { t } = useTranslation();
@@ -18,21 +17,42 @@ export function Projects({ items }: { items: Project[] }) {
     <section id="projects" className="mx-auto max-w-6xl scroll-mt-24 px-6 py-20 md:py-28">
       <SectionHeading label={t("projects.label")} title={t("projects.title")} />
 
-      <div className="grid gap-4 md:grid-cols-2">
+      <div className="border-t border-line">
         {items.map((p, i) => {
           const open = openSlug === p.slug;
           return (
-            <Reveal key={p.slug} delay={Math.min(i * 0.05, 0.2)} className={open ? "md:col-span-2" : ""}>
-              <GlowCard as="article" className="flex h-full flex-col p-6 md:p-7">
-                <div className="mb-3 flex items-start justify-between gap-4">
-                  <span className="rounded-full border border-line px-2.5 py-0.5 font-mono text-xs text-muted">
-                    {p.client ? `${p.client} · ${t("projects.clientProject")}` : t("projects.personalProject")}
+            <Reveal key={p.slug}>
+              <article className="border-b border-line">
+                <button
+                  type="button"
+                  onClick={() => setOpenSlug(open ? null : p.slug)}
+                  aria-expanded={open}
+                  className="group flex w-full items-baseline gap-5 py-7 text-left md:gap-8 md:py-9"
+                >
+                  <span className="shrink-0 font-mono text-sm text-accent">
+                    _0{i + 1}.
                   </span>
-                  {p.period && <span className="font-mono text-xs text-muted">{p.period}</span>}
-                </div>
-
-                <h3 className="font-display text-xl font-semibold text-ink md:text-2xl">{p.name}</h3>
-                <p className="mt-2 text-sm leading-relaxed text-muted md:text-base">{loc(p.description)}</p>
+                  <div className="flex-1">
+                    <h3
+                      className={`display text-2xl transition-colors sm:text-3xl md:text-4xl ${
+                        open ? "text-accent" : "text-ink group-hover:text-accent"
+                      }`}
+                    >
+                      {p.name}
+                    </h3>
+                    <p className="mt-1.5 text-sm text-muted">
+                      {p.client ? `${p.client} · ${t("projects.clientProject")}` : t("projects.personalProject")}
+                      {p.period ? ` · ${p.period}` : ""}
+                    </p>
+                  </div>
+                  <motion.span
+                    animate={{ rotate: open ? 45 : 0 }}
+                    className="text-2xl text-muted transition-colors group-hover:text-accent"
+                    aria-hidden
+                  >
+                    +
+                  </motion.span>
+                </button>
 
                 <AnimatePresence initial={false}>
                   {open && (
@@ -43,50 +63,44 @@ export function Projects({ items }: { items: Project[] }) {
                       transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
                       className="overflow-hidden"
                     >
-                      <ul className="mt-4 space-y-2 border-t border-line pt-4">
-                        {p.highlights.map((h, hi) => (
-                          <li key={hi} className="flex gap-3 text-sm leading-relaxed text-muted">
-                            <span className="mt-[9px] h-1 w-1 shrink-0 rounded-full bg-accent-2" aria-hidden />
-                            {loc(h)}
-                          </li>
-                        ))}
-                      </ul>
+                      <div className="grid gap-6 pb-9 md:grid-cols-2 md:pl-[4.1rem]">
+                        <div>
+                          <p className="text-ink">{loc(p.description)}</p>
+                          <ul className="mt-4 space-y-2">
+                            {p.highlights.map((h, hi) => (
+                              <li key={hi} className="flex gap-3 text-[15px] leading-relaxed text-muted">
+                                <span className="text-accent mt-0.5 shrink-0 font-mono" aria-hidden>
+                                  —
+                                </span>
+                                {loc(h)}
+                              </li>
+                            ))}
+                          </ul>
+                        </div>
+                        <div className="flex flex-col items-start justify-between gap-5">
+                          <div className="flex flex-wrap gap-2">
+                            {p.tech.map((tech) => (
+                              <span key={tech} className="rounded-full bg-line/40 px-3 py-1 font-mono text-xs text-ink">
+                                {tech}
+                              </span>
+                            ))}
+                          </div>
+                          {p.repo && (
+                            <a
+                              href={p.repo}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="text-accent text-sm transition-opacity hover:opacity-80"
+                            >
+                              {t("projects.viewRepo")} ↗
+                            </a>
+                          )}
+                        </div>
+                      </div>
                     </motion.div>
                   )}
                 </AnimatePresence>
-
-                <div className="mt-4 flex flex-wrap gap-1.5">
-                  {p.tech.map((tech) => (
-                    <span key={tech} className="rounded-full bg-bg px-2.5 py-0.5 font-mono text-xs text-muted">
-                      {tech}
-                    </span>
-                  ))}
-                </div>
-
-                <div className="mt-5 flex items-center gap-4 border-t border-line pt-4">
-                  <button
-                    type="button"
-                    onClick={() => setOpenSlug(open ? null : p.slug)}
-                    aria-expanded={open}
-                    className="inline-flex items-center gap-1.5 text-sm font-medium text-accent transition-colors hover:text-accent-2"
-                  >
-                    {t("projects.caseStudy")}
-                    <motion.span animate={{ rotate: open ? 180 : 0 }} aria-hidden className="text-xs">
-                      ▾
-                    </motion.span>
-                  </button>
-                  {p.repo && (
-                    <a
-                      href={p.repo}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="text-sm text-muted transition-colors hover:text-ink"
-                    >
-                      {t("projects.viewRepo")} ↗
-                    </a>
-                  )}
-                </div>
-              </GlowCard>
+              </article>
             </Reveal>
           );
         })}

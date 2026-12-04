@@ -8,43 +8,40 @@
     "contact": "Kontakt"
   },
   "hero": {
-    "badge": "Offen für neue Chancen · Koblenz, Deutschland",
-    "titleA": "Skalierbare Systeme —",
-    "titleB": "von der Datenbank bis zum Interface.",
-    "subtitle": "Full-Stack-Softwareentwickler mit über 4 Jahren Erfahrung in Enterprise-Software für Mercedes-Benz und Deutsche Post — spezialisiert auf Go, React, TypeScript und Cloud-native Architektur.",
+    "badge": "Verfügbar für Festanstellungen",
+    "titleA": "Full-Stack",
+    "titleB": "Entwickler",
+    "subtitle": "Hi! Ich bin Rehan. Full-Stack-Softwareentwickler mit über 4 Jahren Erfahrung in hochperformanter, skalierbarer Enterprise-Software für Mercedes-Benz und Deutsche Post — mit Go, React und TypeScript.",
     "cta": "Kontakt aufnehmen",
-    "downloadCv": "Lebenslauf herunterladen"
+    "downloadCv": "Mein Lebenslauf",
+    "statsYears": "Jahre Erfahrung",
+    "statsClients": "Enterprise-Kunden",
+    "statsRequests": "Tägliche Anfragen"
   },
   "about": {
     "label": "Über mich",
-    "title": "Ein kurzer Überblick",
-    "summaryTitle": "Wer ich bin",
+    "thisIsMe": "Das bin ich.",
+    "statement": "Ich glaube, gute Software wird End-to-End entwickelt — schnelle Backends, zuverlässige Infrastruktur und Interfaces, die Menschen gerne nutzen.",
+    "hiIm": "Hi, ich bin Rehan.",
+    "facts": "Kurz & knapp",
     "location": "Wohnort",
     "locationValue": "Koblenz, Deutschland",
     "permit": "Deutsche Niederlassungserlaubnis — kein Sponsoring erforderlich",
-    "focus": "Aktueller Fokus",
-    "focusValue": "Hochperformante Go-Services, React-Frontends und ereignisgesteuerte Systeme auf Kubernetes",
     "langTitle": "Sprachen",
-    "githubTitle": "Open Source",
-    "githubCta": "GitHub-Profil besuchen",
-    "repos": "Repos",
-    "followers": "Follower",
-    "statsYears": "Jahre Berufserfahrung",
-    "statsClients": "Enterprise-Kunden betreut",
-    "statsRequests": "Tägliche Anfragen in Produktion"
+    "githubCta": "GitHub-Profil besuchen"
   },
   "stack": {
-    "label": "Technologie",
-    "title": "Mein Tech-Stack"
+    "label": "Stack",
+    "title": "Mein Stack"
   },
   "experience": {
     "label": "Erfahrung",
-    "title": "Berufserfahrung",
+    "title": "Meine Erfahrung",
     "present": "Heute"
   },
   "projects": {
     "label": "Projekte",
-    "title": "Ausgewählte Arbeiten",
+    "title": "Ausgewählte Projekte",
     "clientProject": "Kundenprojekt",
     "personalProject": "Eigenes Projekt",
     "viewRepo": "Repository ansehen",
@@ -52,12 +49,12 @@
   },
   "education": {
     "label": "Ausbildung",
-    "title": "Ausbildung & Forschung",
+    "title": "Ausbildung",
     "thesis": "Abschlussarbeit"
   },
   "contact": {
     "label": "Kontakt",
-    "title": "Lass uns sprechen.",
+    "title": "Lass uns sprechen",
     "subtitle": "Ob Stelle, Projekt oder eine Frage zu verteilten Systemen — mein Postfach ist immer offen.",
     "name": "Name",
     "email": "E-Mail",

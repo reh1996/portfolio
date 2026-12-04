@@ -35,9 +35,16 @@ func NewRouter(cfg Config) http.Handler {
 	store := content.NewStore(cfg.ContentFile)
 	gh := github.NewClient(cfg.GitHubUsername, cfg.GitHubToken, 10*time.Minute)
 	contactHandler := contact.NewHandler(cfg.ContactWebhook, contact.EmailConfig{
-		ResendAPIKey:     cfg.ResendAPIKey,
+		ResendAPIKey: cfg.ResendAPIKey,
+		SMTP: contact.SMTPConfig{
+			Host: cfg.SMTPHost,
+			Port: cfg.SMTPPort,
+			User: cfg.SMTPUser,
+			Pass: cfg.SMTPPass,
+		},
 		To:               cfg.ContactEmail,
 		From:             cfg.ContactFrom,
+		FromName:         cfg.ContactName,
 		SendConfirmation: cfg.Confirmation,
 		SiteURL:          cfg.SiteURL,
 	})

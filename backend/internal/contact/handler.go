@@ -14,13 +14,25 @@ import (
 	"time"
 )
 
-// EmailConfig enables email delivery of contact messages via Resend.
+// EmailConfig enables email delivery of contact messages. SMTP (e.g.
+// Gmail app password) takes priority when configured; Resend is the
+// alternative transport.
 type EmailConfig struct {
-	ResendAPIKey     string // https://resend.com API key; email disabled when empty
+	ResendAPIKey     string // https://resend.com API key
+	SMTP             SMTPConfig
 	To               string // recipient inbox
-	From             string // sender address (must be on a verified domain for confirmations)
+	From             string // Resend sender address; SMTP always sends as SMTP.User
+	FromName         string // display name for SMTP sender
 	SendConfirmation bool   // also send an auto-reply to the visitor
 	SiteURL          string // shown in the email footer
+}
+
+// SMTPConfig holds SMTP relay credentials.
+type SMTPConfig struct {
+	Host string
+	Port string
+	User string
+	Pass string
 }
 
 type Handler struct {
@@ -60,7 +72,7 @@ func (h *Handler) Submit(w http.ResponseWriter, r *http.Request) {
 	slog.Info("contact message received",
 		"name", msg.Name, "email", msg.Email, "subject", msg.Subject)
 
-	if h.email.ResendAPIKey != "" {
+	if h.emailEnabled() {
 		if err := h.sendEmail(msg); err != nil {
 			slog.Error("contact email delivery failed", "error", err)
 			// Fall through: webhook/logs still carry the message.
@@ -68,6 +80,8 @@ func (h *Handler) Submit(w http.ResponseWriter, r *http.Request) {
 		if h.email.SendConfirmation {
 			if err := h.sendConfirmation(msg); err != nil {
 				slog.Error("confirmation email failed", "error", err)
+			} else {
+				slog.Info("confirmation email sent", "to", msg.Email)
 			}
 		}
 	}
@@ -99,33 +113,52 @@ func validate(m Message) map[string]string {
 	return errs
 }
 
-// sendEmail delivers the message to the configured inbox via Resend,
-// with Reply-To set to the visitor so replies go straight back to them.
+func (h *Handler) emailEnabled() bool {
+	return h.smtp().enabled() || h.email.ResendAPIKey != ""
+}
+
+func (h *Handler) smtp() smtpSettings {
+	return smtpSettings(h.email.SMTP)
+}
+
+// sendEmail delivers the message to the configured inbox, with Reply-To
+// set to the visitor so replies go straight back to them.
 func (h *Handler) sendEmail(m Message) error {
 	subject := strings.TrimSpace(m.Subject)
 	if subject == "" {
 		subject = "Portfolio contact"
 	}
+	subject = fmt.Sprintf("✉️ %s — %s", m.Name, subject)
+	body := emailHTML(m, h.email.SiteURL)
+
+	if s := h.smtp(); s.enabled() {
+		return sendViaSMTP(s, "Portfolio Contact", h.email.To, m.Email, subject, body)
+	}
 	payload, _ := json.Marshal(map[string]any{
 		"from":     h.email.From,
 		"to":       []string{h.email.To},
 		"reply_to": m.Email,
-		"subject":  fmt.Sprintf("✉️ %s — %s", m.Name, subject),
-		"html":     emailHTML(m, h.email.SiteURL),
+		"subject":  subject,
+		"html":     body,
 	})
 
 	return h.postResend(payload)
 }
 
-// sendConfirmation emails an auto-reply to the visitor. Requires a
-// verified sending domain in Resend.
+// sendConfirmation emails an auto-reply to the visitor.
 func (h *Handler) sendConfirmation(m Message) error {
+	const subject = "Thanks for your message — Rehan Ali Syed"
+	body := confirmationHTML(m, h.email.SiteURL)
+
+	if s := h.smtp(); s.enabled() {
+		return sendViaSMTP(s, h.email.FromName, m.Email, h.email.To, subject, body)
+	}
 	payload, _ := json.Marshal(map[string]any{
 		"from":     h.email.From,
 		"to":       []string{m.Email},
 		"reply_to": h.email.To,
-		"subject":  "Thanks for your message — Rehan Ali Syed",
-		"html":     confirmationHTML(m, h.email.SiteURL),
+		"subject":  subject,
+		"html":     body,
 	})
 	return h.postResend(payload)
 }

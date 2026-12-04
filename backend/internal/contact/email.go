@@ -59,3 +59,39 @@ func emailHTML(m Message, siteURL string) string {
 		siteURL, strings.TrimPrefix(strings.TrimPrefix(siteURL, "https://"), "http://"),
 	)
 }
+
+// confirmationHTML renders the auto-reply sent to the visitor,
+// mirroring the notification design.
+func confirmationHTML(m Message, siteURL string) string {
+	esc := func(s string) string { return html.EscapeString(strings.TrimSpace(s)) }
+	body := strings.ReplaceAll(esc(m.Body), "\n", "<br>")
+	siteLabel := strings.TrimPrefix(strings.TrimPrefix(siteURL, "https://"), "http://")
+
+	return fmt.Sprintf(`<!DOCTYPE html>
+<html>
+<body style="margin:0;padding:32px 16px;background-color:#f4f4f3;font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;">
+  <div style="max-width:560px;margin:0 auto;">
+    <div style="background:#ffffff;border:1px solid #e4e4e7;border-radius:10px;overflow:hidden;">
+      <div style="background:#1b1b1b;padding:20px 28px;border-bottom:3px solid #f44336;">
+        <p style="margin:0;font-size:11px;letter-spacing:2px;text-transform:uppercase;color:#f44336;font-weight:700;">Message received</p>
+        <h1 style="margin:6px 0 0;font-size:22px;line-height:1.3;color:#ffffff;font-weight:800;">Thanks for reaching out!</h1>
+      </div>
+      <div style="padding:24px 28px;font-size:15px;line-height:1.65;color:#27272a;">
+        <p style="margin:0 0 14px;">Hi %s,</p>
+        <p style="margin:0 0 14px;">Thanks for your message — it has safely arrived in my inbox. I usually reply within one or two days.</p>
+        <p style="margin:0 0 8px;color:#71717a;font-size:13px;">Your message:</p>
+        <div style="padding:18px 20px;background:#fafafa;border:1px solid #ececec;border-left:3px solid #f44336;border-radius:6px;">%s</div>
+        <p style="margin:22px 0 0;">Best regards,<br><strong>Rehan Ali Syed</strong><br><span style="color:#71717a;font-size:13px;">Full Stack Software Engineer</span></p>
+      </div>
+      <div style="padding:14px 28px;border-top:1px solid #ececec;font-size:12px;color:#a1a1aa;">
+        This is an automatic confirmation from <a href="%s" style="color:#a1a1aa;">%s</a> — no need to reply to this email.
+      </div>
+    </div>
+  </div>
+</body>
+</html>`,
+		esc(m.Name),
+		body,
+		siteURL, siteLabel,
+	)
+}

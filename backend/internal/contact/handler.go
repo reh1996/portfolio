@@ -16,9 +16,11 @@ import (
 
 // EmailConfig enables email delivery of contact messages via Resend.
 type EmailConfig struct {
-	ResendAPIKey string // https://resend.com API key; email disabled when empty
-	To           string // recipient inbox
-	SiteURL      string // shown in the email footer
+	ResendAPIKey     string // https://resend.com API key; email disabled when empty
+	To               string // recipient inbox
+	From             string // sender address (must be on a verified domain for confirmations)
+	SendConfirmation bool   // also send an auto-reply to the visitor
+	SiteURL          string // shown in the email footer
 }
 
 type Handler struct {
@@ -63,6 +65,11 @@ func (h *Handler) Submit(w http.ResponseWriter, r *http.Request) {
 			slog.Error("contact email delivery failed", "error", err)
 			// Fall through: webhook/logs still carry the message.
 		}
+		if h.email.SendConfirmation {
+			if err := h.sendConfirmation(msg); err != nil {
+				slog.Error("confirmation email failed", "error", err)
+			}
+		}
 	}
 
 	if h.webhookURL != "" {
@@ -100,13 +107,30 @@ func (h *Handler) sendEmail(m Message) error {
 		subject = "Portfolio contact"
 	}
 	payload, _ := json.Marshal(map[string]any{
-		"from":     "Portfolio <onboarding@resend.dev>",
+		"from":     h.email.From,
 		"to":       []string{h.email.To},
 		"reply_to": m.Email,
 		"subject":  fmt.Sprintf("✉️ %s — %s", m.Name, subject),
 		"html":     emailHTML(m, h.email.SiteURL),
 	})
 
+	return h.postResend(payload)
+}
+
+// sendConfirmation emails an auto-reply to the visitor. Requires a
+// verified sending domain in Resend.
+func (h *Handler) sendConfirmation(m Message) error {
+	payload, _ := json.Marshal(map[string]any{
+		"from":     h.email.From,
+		"to":       []string{m.Email},
+		"reply_to": h.email.To,
+		"subject":  "Thanks for your message — Rehan Ali Syed",
+		"html":     confirmationHTML(m, h.email.SiteURL),
+	})
+	return h.postResend(payload)
+}
+
+func (h *Handler) postResend(payload []byte) error {
 	req, err := http.NewRequest(http.MethodPost, "https://api.resend.com/emails", bytes.NewReader(payload))
 	if err != nil {
 		return err

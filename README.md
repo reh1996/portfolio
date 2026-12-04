@@ -100,6 +100,8 @@ docker compose up
 | `CONTACT_WEBHOOK_URL` | — | Optional; forwards contact messages (Discord/Slack-style webhook) |
 | `RESEND_API_KEY` | — | Optional; emails contact messages via [Resend](https://resend.com) |
 | `CONTACT_EMAIL` | `s.rehanali96@gmail.com` | Recipient for contact emails |
+| `CONTACT_FROM` | `Portfolio <onboarding@resend.dev>` | Sender address (use a verified-domain address in production) |
+| `CONTACT_CONFIRMATION` | `false` | `true` sends visitors an auto-reply confirmation (requires a verified Resend domain) |
 | `SITE_URL` | Vercel URL | Shown in notification email footer |
 | `ADMIN_TOKEN` | — | Optional; enables the `/admin` content editor |
 | `CONTENT_FILE` | `content.json` | Where admin edits are persisted |

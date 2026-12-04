@@ -35,9 +35,11 @@ func NewRouter(cfg Config) http.Handler {
 	store := content.NewStore(cfg.ContentFile)
 	gh := github.NewClient(cfg.GitHubUsername, cfg.GitHubToken, 10*time.Minute)
 	contactHandler := contact.NewHandler(cfg.ContactWebhook, contact.EmailConfig{
-		ResendAPIKey: cfg.ResendAPIKey,
-		To:           cfg.ContactEmail,
-		SiteURL:      cfg.SiteURL,
+		ResendAPIKey:     cfg.ResendAPIKey,
+		To:               cfg.ContactEmail,
+		From:             cfg.ContactFrom,
+		SendConfirmation: cfg.Confirmation,
+		SiteURL:          cfg.SiteURL,
 	})
 	contactLimiter := middleware.NewRateLimiter(5, time.Minute)
 	adminHandler := admin.NewHandler(store, cfg.AdminToken)

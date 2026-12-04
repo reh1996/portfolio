@@ -64,3 +64,17 @@ func TestEmailHTMLEscapesUserInput(t *testing.T) {
 		t.Error("newlines should become <br>")
 	}
 }
+
+func TestConfirmationHTMLEscapesAndGreets(t *testing.T) {
+	m := Message{Name: "<i>Jane</i>", Email: "j@x.com", Body: "Hello\nthere & <b>hi</b>"}
+	out := confirmationHTML(m, "https://example.com")
+	if strings.Contains(out, "<i>Jane</i>") || strings.Contains(out, "<b>hi</b>") {
+		t.Error("unescaped user input leaked into confirmation email")
+	}
+	if !strings.Contains(out, "Hi &lt;i&gt;Jane&lt;/i&gt;") {
+		t.Error("greeting should include the escaped visitor name")
+	}
+	if !strings.Contains(out, "Hello<br>there") {
+		t.Error("newlines should become <br>")
+	}
+}

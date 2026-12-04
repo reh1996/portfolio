@@ -14,6 +14,8 @@ type Config struct {
 	ContactWebhook string // optional, e.g. a Discord/Slack webhook for contact messages
 	ResendAPIKey   string // optional; emails contact messages via Resend when set
 	ContactEmail   string // recipient for contact emails
+	ContactFrom    string // sender address for outgoing emails
+	Confirmation   bool   // auto-reply to visitors (requires verified Resend domain)
 	SiteURL        string // public site URL, used in notification emails
 	AdminToken     string // optional; admin content editing is disabled when empty
 	ContentFile    string // optional; path where edited content is persisted
@@ -27,6 +29,8 @@ func LoadConfig() Config {
 		ContactWebhook: os.Getenv("CONTACT_WEBHOOK_URL"),
 		ResendAPIKey:   os.Getenv("RESEND_API_KEY"),
 		ContactEmail:   getEnv("CONTACT_EMAIL", "s.rehanali96@gmail.com"),
+		ContactFrom:    getEnv("CONTACT_FROM", "Portfolio <onboarding@resend.dev>"),
+		Confirmation:   os.Getenv("CONTACT_CONFIRMATION") == "true",
 		SiteURL:        getEnv("SITE_URL", "https://portfolio-srehanali.vercel.app"),
 		AdminToken:     os.Getenv("ADMIN_TOKEN"),
 		ContentFile:    getEnv("CONTENT_FILE", "content.json"),

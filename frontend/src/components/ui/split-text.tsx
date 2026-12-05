@@ -42,6 +42,10 @@ export function SplitText({
 
   return (
     <motion.span
+      // Remount when the text changes (e.g. language switch) so every
+      // letter re-enters through the reveal instead of keeping stale
+      // hidden/visible animation state.
+      key={text}
       className={className}
       variants={line}
       custom={delay}

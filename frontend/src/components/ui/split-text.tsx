@@ -47,7 +47,7 @@ export function SplitText({
       custom={delay}
       initial="hidden"
       whileInView="visible"
-      viewport={{ once, margin: "-8%" }}
+      viewport={{ once, margin: "-8% 0px" }}
       aria-label={text}
       role="text"
     >

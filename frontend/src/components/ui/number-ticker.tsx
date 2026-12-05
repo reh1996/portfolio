@@ -9,7 +9,7 @@ import { useInView, useMotionValue, useReducedMotion, useSpring } from "motion/r
  */
 export function NumberTicker({ value, className = "" }: { value: string; className?: string }) {
   const ref = useRef<HTMLSpanElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
+  const inView = useInView(ref, { once: true, margin: "-40px 0px" });
   const reduced = useReducedMotion();
 
   const match = value.match(/^(\d+)(.*)$/);

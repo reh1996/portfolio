@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Anton, JetBrains_Mono, Roboto_Flex } from "next/font/google";
+import { Analytics } from "@vercel/analytics/next";
 import "./globals.css";
 import { Providers } from "@/components/providers";
 
@@ -56,6 +57,7 @@ export default function RootLayout({
       <body
         className={`${anton.variable} ${robotoFlex.variable} ${jetbrainsMono.variable} antialiased`}
       >
+        <Analytics />
         <Providers>{children}</Providers>
       </body>
     </html>
